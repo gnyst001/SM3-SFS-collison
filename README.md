@@ -1,6 +1,6 @@
-# Semi-Free-Start Collisions for 29-, 28-, and 27-Round SM3
+# Semi-Free-Start Collisions for 30-, 29-, 28-, and 27-Round SM3
 
-We have found semi-free-start (SFS) collisions for **SM3 reduced to 29, 28, and 27 rounds**. In each case, two distinct 512-bit message blocks, starting from a common free 256-bit chaining value `CV`, produce the exact same full 256-bit output (both with and without the standard Davies–Meyer XOR feed-forward), and diverge at the next round.
+We have found semi-free-start (SFS) collisions for **SM3 reduced to 30, 29, 28, and 27 rounds**. In each case, two distinct 512-bit message blocks, starting from a common free 256-bit chaining value `CV`, produce the exact same full 256-bit output (both with and without the standard Davies–Meyer XOR feed-forward), and diverge at the next round.
 
 Each reduced-round compression executes rounds **0–(R-1)** of the standard SM3 compression function (GB/T 32905-2016). The standard message expansion, round constants `T_j`, Boolean functions `FF_j` / `GG_j`, permutations `P_0` / `P_1`, and eight-word XOR feed-forward are retained unchanged.
 
@@ -12,6 +12,13 @@ C_{R+1}(CV, M) != C_{R+1}(CV, M')
 ```
 
 The tables below give the common chaining value `CV`, the colliding message pair `M` and `M'`, and the common output `hash`. Red hexadecimal digits identify differences between `M` and `M'`.
+
+## 30-Round SM3 SFS Collision (1-Bit Message Difference)
+
+- Active message difference: single bit `Delta M[15] = 0x01000000` (Hamming weight `1`).
+- Common 30-round output (`C_30` with feed-forward): `ef8d2777 83914da6 7715a4e5 3f470ab0 cd041d9f 02453155 b4d6e52f da7fbdc6`.
+
+![A semi-free-start colliding message pair for 30-round SM3](sfs30_collision_table.png)
 
 ## 29-Round SM3 SFS Collision (1-Bit Message Difference)
 
